@@ -1,0 +1,148 @@
+Live Server - http://localhost:8000
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+<!DOCTYPE htmls>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>y</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="info-container">
+        <div id="weather">Cargando clima...</div>
+        <div id="clock"></div>
+    </div>
+
+    <div id="controls-container">
+        <div class="control-group">
+            <label for="color1">Color Base</label>
+            <input type="color" id="color1" value="#ff00ff">
+        </div>
+        <div class="control-group">
+            <label for="color2">Color Onda</label>
+            <input type="color" id="color2" value="#00ffff">
+        </div>
+        <div class="control-group">
+            <label for="bloom">Brillo</label>
+            <input type="range" id="bloom" min="0" max="3" step="0.1" value="0.8">
+        </div>
+        <div class="control-group">
+            <label for="distortion">Distorsión</label>
+            <input type="range" id="distortion" min="0" max="1" step="0.01" value="0.1">
+        </div>
+        <div class="control-group">
+            <label for="visualizer-select">Visualizador</label>
+            <select id="visualizer-select">
+                <option value="plane">Warp Plane</option>
+                <option value="particles">Particle Galaxy</option>
+                <option value="tunnel">Wave Tunnel</option>
+                <option value="ripple">Ripple Field</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="dynamic-colors">Colores dinámicos</label>
+            <input type="checkbox" id="dynamic-colors">
+        </div>
+        <div class="control-group">
+            <label for="color-speed">Velocidad color</label>
+            <input type="range" id="color-speed" min="0" max="3" step="0.05" value="0.5">
+        </div>
+        <div class="control-group">
+            <label for="kaleido-toggle">Kaleidoscopio</label>
+            <input type="checkbox" id="kaleido-toggle">
+        </div>
+        <div class="control-group">
+            <label for="kaleido-strength">Intensidad Kaleido</label>
+            <input type="range" id="kaleido-strength" min="0" max="1" step="0.01" value="0.6">
+        </div>
+        <div class="control-group">
+            <label for="kaleido-segments">Segmentos</label>
+            <input type="range" id="kaleido-segments" min="3" max="16" step="1" value="8">
+        </div>
+        <!-- Subtitles controls -->
+        <div class="control-group">
+            <label for="subtitle-toggle">Subtítulos</label>
+            <button id="subtitle-toggle">Subtítulos ON</button>
+        </div>
+        <div class="control-group">
+            <label for="subtitle-size">Tamaño</label>
+            <input type="range" id="subtitle-size" min="14" max="40" step="1" value="20">
+        </div>
+        <div class="control-group">
+            <label for="subtitle-font">Tipografía</label>
+            <select id="subtitle-font">
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Courier New', monospace">Monospace</option>
+                <option value="'Times New Roman', serif">Serif</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="subtitle-position">Posición</label>
+            <select id="subtitle-position">
+                <option value="pos-bottom">Abajo</option>
+                <option value="pos-middle">Centro</option>
+                <option value="pos-top">Arriba</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="subtitle-animation">Animación</label>
+            <select id="subtitle-animation">
+                <option value="anim-fade">Fade</option>
+                <option value="anim-slide">Slide</option>
+                <option value="anim-zoom">Zoom</option>
+                <option value="anim-none">Ninguna</option>
+            </select>
+        </div>
+        <p>Mueve el ratón para ver los controles.</p>
+    </div>
+
+    <canvas id="visualizer-canvas"></canvas>
+
+    <!-- Mini / full YouTube player -->
+    <div id="youtube-container" class="collapsed">
+        <button id="youtube-toggle">Abrir YouTube</button>
+        
+        <div id="youtube-mini-player">
+            <div id="youtube-mini-circle"></div>
+            <span id="youtube-mini-label">YouTube</span>
+        </div>
+
+        <div id="youtube-player-wrapper">
+            <!-- YouTube search bar -->
+            <div id="youtube-search-bar">
+                <select id="youtube-search-type">
+                    <option value="link">Link</option>
+                    <option value="nombre">Nombre</option>
+                </select>
+                <input type="text" id="youtube-search-input" placeholder="Pega el link o escribe el nombre del video">
+                <button id="youtube-search-btn">Buscar</button>
+            </div>
+            <iframe
+                id="youtube-full"
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1"
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
+
+    <!-- Subtitles overlay -->
+    <div id="subtitles" aria-live="polite"></div>
+
+    <!-- Water drop sound (for clicks and subtitles) -->
+    <audio id="water-sound" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c49b467a82.mp3?filename=water-drop-123988.mp3" preload="auto"></audio>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.138.3/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.138.3/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
